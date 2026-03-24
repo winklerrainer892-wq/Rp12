@@ -1,0 +1,27 @@
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	users := []string{"admin", "root", "user", "test", "administrator", "jenkins", "oracle", "postgres", "guest", "operator", "support", "service", "ubuntu", "debian"}
+	passSuffixes := []string{"", "123", "1234", "123456", "2023", "2024", "!", "@123", "password", "admin", "root", "1!", "2022", "qazwsx", "qwerty"}
+	
+	f, _ := os.Create("creds.txt")
+	defer f.Close()
+
+	count := 0
+	for count < 1800 {
+		for _, u := range users {
+			for _, p := range passSuffixes {
+				fmt.Fprintf(f, "%s:%s%s\n", u, u, p)
+				count++
+				if count >= 1800 {
+					return
+				}
+			}
+		}
+	}
+}
